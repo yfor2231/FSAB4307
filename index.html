@@ -4,303 +4,212 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>UAS FSAB4307</title>
-
 <style>
-body {
-  font-family: Arial, sans-serif;
-  margin: 10px;
-  background: #f9f9f9;
-}
-
-h2 { text-align: center; }
-
-.timer {
-  text-align: center;
-  font-size: 18px;
-  font-weight: bold;
-  color: red;
-  margin-bottom: 15px;
-}
-
-.question {
-  background: #fff;
-  padding: 12px;
-  margin-bottom: 15px;
-  border-radius: 8px;
-  box-shadow: 0 0 5px rgba(0,0,0,0.1);
-}
-
-label {
-  display: block;
-  padding: 6px 0;
-}
-
-button {
-  width: 100%;
-  padding: 12px;
-  background: #0066cc;
-  color: white;
-  font-size: 16px;
-  border: none;
-  border-radius: 6px;
-}
-
-.result {
-  margin-top: 20px;
-  padding: 15px;
-  background: #eef;
-  border-radius: 8px;
-}
-
-.correct {
-  color: blue;
-  font-weight: bold;
-}
-
-.wrong {
-  color: red;
-  font-weight: bold;
-}
+body {font-family: Arial; padding: 15px; background:#f5f5f5;}
+h2{text-align:center;}
+.question{background:#fff;padding:15px;margin-bottom:15px;border-radius:8px}
+label{display:block;margin:6px 0}
+.timer{color:red;font-weight:bold;text-align:center;margin-bottom:10px}
+button{width:100%;padding:12px;font-size:16px;background:#0066cc;color:white;border:none;border-radius:6px}
+.result{margin-top:20px;padding:15px;background:#eef;border-radius:8px}
+.benar{color:blue;font-weight:bold}
+.salah{color:red;font-weight:bold}
 </style>
 </head>
 
 <body>
 
-<h2>UAS BISNIS INTERNASIONAL<br>FSAB4307</h2>
+<h2>UAS BISNIS INTERNASIONAL (FSAB4307)</h2>
+<p style="text-align:center">Waktu: 90 Menit | Jumlah Soal: 45</p>
 <div class="timer" id="timer"></div>
 
-<form id="quizForm"></form>
+<form id="quiz"></form>
 
-<button onclick="submitQuiz()">Submit Jawaban</button>
+<button onclick="submitQuiz()">SUBMIT JAWABAN</button>
 
 <div id="result" class="result"></div>
 
 <script>
 const questions = [
-{q:"1. Bisnis internasional adalah kegiatan yang melibatkan ...",
-o:["Satu negara","Beberapa negara","Satu wilayah","Satu pasar"],
-a:1,
-e:"Bisnis internasional melibatkan lebih dari satu negara."},
+{q:"1. Bisnis internasional adalah kegiatan yang dilakukan oleh perusahaan untuk …",
+o:["Pasar lokal","Memperluas pasar lintas negara","Mengurangi persaingan","Menghindari pajak"],
+a:1,e:"Bisnis internasional bertujuan memperluas pasar lintas negara."},
 
-{q:"2. Globalisasi ekonomi ditandai dengan ...",
-o:["Proteksi pasar","Integrasi ekonomi dunia","Isolasi negara","Monopoli"],
-a:1,
-e:"Globalisasi ditandai integrasi ekonomi global."},
+{q:"2. Globalisasi ekonomi ditandai dengan …",
+o:["Proteksi perdagangan","Integrasi pasar dunia","Pembatasan impor","Isolasi ekonomi"],
+a:1,e:"Globalisasi menciptakan keterhubungan pasar global."},
 
-{q:"3. Teori keunggulan komparatif dikemukakan oleh ...",
+{q:"3. Teori keunggulan komparatif dikemukakan oleh …",
 o:["Adam Smith","David Ricardo","Keynes","Porter"],
-a:1,
-e:"David Ricardo mengemukakan teori keunggulan komparatif."},
+a:1,e:"Teori keunggulan komparatif dikemukakan oleh David Ricardo."},
 
-{q:"4. Tujuan utama perdagangan internasional adalah ...",
-o:["Menguasai negara lain","Meningkatkan efisiensi ekonomi","Menutup pasar","Mengurangi ekspor"],
-a:1,
-e:"Perdagangan internasional meningkatkan efisiensi ekonomi."},
+{q:"4. Hambatan perdagangan berupa kuota termasuk …",
+o:["Tarif","Non-tarif","Subsidi","Dumping"],
+a:1,e:"Kuota merupakan hambatan non-tarif."},
 
-{q:"5. Hambatan tarif bertujuan untuk ...",
-o:["Meningkatkan impor","Melindungi industri dalam negeri","Menurunkan pajak","Meningkatkan ekspor"],
-a:1,
-e:"Tarif digunakan untuk melindungi industri domestik."},
+{q:"5. WTO berfungsi untuk …",
+o:["Mengatur moneter dunia","Mengatur perdagangan internasional","Mengatur investasi","Mengatur pajak"],
+a:1,e:"WTO mengatur perdagangan internasional."},
 
-{q:"6. Sistem ekonomi kapitalis menekankan ...",
-o:["Peran negara","Kepemilikan bersama","Mekanisme pasar","Subsidi penuh"],
-a:2,
-e:"Kapitalisme menekankan mekanisme pasar."},
+{q:"6. Sistem kurs tetap berarti …",
+o:["Nilai tukar ditentukan pasar","Nilai tukar ditetapkan pemerintah","Kurs bebas","Tanpa kontrol"],
+a:1,e:"Kurs tetap dikendalikan pemerintah."},
 
-{q:"7. WTO berfungsi untuk ...",
-o:["Mengatur politik dunia","Mengatur perdagangan dunia","Mengatur keuangan","Mengatur investasi"],
-a:1,
-e:"WTO mengatur perdagangan internasional."},
+{q:"7. Foreign Direct Investment (FDI) adalah …",
+o:["Ekspor barang","Investasi langsung di luar negeri","Impor","Pinjaman"],
+a:1,e:"FDI adalah investasi langsung lintas negara."},
 
-{q:"8. FDI adalah ...",
-o:["Ekspor barang","Investasi langsung luar negeri","Pinjaman luar negeri","Subsidi"],
-a:1,
-e:"FDI adalah investasi langsung lintas negara."},
+{q:"8. Contoh organisasi ekonomi regional adalah …",
+o:["IMF","WHO","ASEAN","UNESCO"],
+a:2,e:"ASEAN adalah organisasi ekonomi regional."},
 
-{q:"9. Contoh organisasi regional adalah ...",
-o:["IMF","WTO","ASEAN","World Bank"],
-a:2,
-e:"ASEAN merupakan organisasi regional."},
+{q:"9. Digitalisasi bisnis ditandai dengan …",
+o:["E-commerce","Proteksi","Subsidi","Monopoli"],
+a:0,e:"Digitalisasi bisnis ditandai dengan e-commerce."},
 
-{q:"10. Risiko politik dapat memengaruhi ...",
-o:["Harga bahan baku","Keamanan investasi","Teknologi","Distribusi"],
-a:1,
-e:"Risiko politik memengaruhi keamanan investasi."},
+{q:"10. Risiko politik dalam bisnis internasional berkaitan dengan …",
+o:["Nilai tukar","Stabilitas negara","Produksi","Distribusi"],
+a:1,e:"Risiko politik berkaitan dengan stabilitas negara."},
 
-{q:"11. Sistem moneter internasional berkaitan dengan ...",
-o:["Perdagangan","Nilai tukar","Produksi","Distribusi"],
-a:1,
-e:"Sistem moneter berkaitan dengan nilai tukar."},
+{q:"11. Sistem moneter internasional mengatur …",
+o:["Produksi","Nilai tukar","Distribusi","Konsumsi"],
+a:1,e:"Sistem moneter mengatur nilai tukar."},
 
-{q:"12. Pasar valuta asing digunakan untuk ...",
-o:["Menjual saham","Menukar mata uang","Membeli obligasi","Membayar pajak"],
-a:1,
-e:"Pasar valas untuk transaksi mata uang."},
+{q:"12. Pasar valuta asing digunakan untuk …",
+o:["Perdagangan saham","Perdagangan mata uang","Investasi properti","Asuransi"],
+a:1,e:"Forex digunakan untuk transaksi mata uang."},
 
-{q:"13. Global capital market berfungsi untuk ...",
-o:["Perdagangan barang","Mobilitas modal","Proteksi","Pajak"],
-a:1,
-e:"Pasar modal global memfasilitasi aliran modal."},
+{q:"13. Global capital market memungkinkan …",
+o:["Mobilitas modal internasional","Proteksi pasar","Kontrol harga","Subsidi"],
+a:0,e:"Pasar modal global memfasilitasi aliran modal."},
 
-{q:"14. Digitalisasi bisnis ditandai oleh ...",
-o:["E-commerce","Proteksi","Subsidi","Tarif"],
-a:0,
-e:"Digitalisasi bisnis ditandai e-commerce."},
+{q:"14. IMF bertujuan menjaga …",
+o:["Perdagangan bebas","Stabilitas moneter global","Investasi asing","Ekspor"],
+a:1,e:"IMF menjaga stabilitas moneter dunia."},
 
-{q:"15. Tantangan bisnis digital global adalah ...",
-o:["Teknologi","Regulasi berbeda","Pasar luas","Biaya murah"],
-a:1,
-e:"Perbedaan regulasi menjadi tantangan utama."},
+{q:"15. Perbedaan budaya memengaruhi …",
+o:["Strategi bisnis","Produksi","Distribusi","Harga"],
+a:0,e:"Budaya memengaruhi strategi bisnis."},
 
-{q:"16. Joint venture adalah ...",
-o:["Usaha sendiri","Kerja sama dua pihak","Ekspor","Lisensi"],
-a:1,
-e:"Joint venture adalah kerja sama dua perusahaan."},
+{q:"16. Perdagangan internasional mendorong …",
+o:["Efisiensi produksi","Monopoli","Proteksi","Inflasi"],
+a:0,e:"Perdagangan meningkatkan efisiensi."},
 
-{q:"17. Wholly owned subsidiary berarti ...",
-o:["Usaha patungan","Kepemilikan penuh","Lisensi","Waralaba"],
-a:1,
-e:"Perusahaan dimiliki sepenuhnya."},
+{q:"17. Strategi masuk pasar berisiko paling tinggi adalah …",
+o:["Ekspor","Lisensi","Joint venture","Wholly owned subsidiary"],
+a:3,e:"Wholly owned subsidiary paling berisiko."},
 
-{q:"18. Strategi standarisasi cocok untuk ...",
-o:["Pasar homogen","Pasar berbeda","Pasar kecil","Pasar tertutup"],
-a:0,
-e:"Standarisasi cocok untuk pasar homogen."},
+{q:"18. Joint venture berarti …",
+o:["Perusahaan tunggal","Kerja sama dua perusahaan","Ekspor","Outsourcing"],
+a:1,e:"Joint venture adalah kerja sama dua pihak."},
 
-{q:"19. Adaptasi produk diperlukan karena ...",
-o:["Perbedaan budaya","Perbedaan bahasa","Perbedaan hukum","Semua benar"],
-a:3,
-e:"Semua faktor memengaruhi adaptasi produk."},
+{q:"19. E-commerce internasional memudahkan …",
+o:["Transaksi lintas negara","Proteksi","Pembatasan pasar","Distribusi lokal"],
+a:0,e:"E-commerce memudahkan transaksi global."},
 
-{q:"20. Manajemen SDM internasional menghadapi ...",
-o:["Masalah budaya","Masalah teknologi","Masalah produksi","Masalah distribusi"],
-a:0,
-e:"Budaya menjadi tantangan utama SDM internasional."},
+{q:"20. Tantangan utama bisnis digital global adalah …",
+o:["Teknologi","Perbedaan regulasi","Modal","Produksi"],
+a:1,e:"Regulasi antarnegara menjadi tantangan utama."},
 
-{q:"21. Risiko nilai tukar terjadi karena ...",
+{q:"21. Risiko nilai tukar disebabkan oleh …",
 o:["Inflasi","Fluktuasi kurs","Pajak","Upah"],
-a:1,
-e:"Fluktuasi kurs menyebabkan risiko nilai tukar."},
+a:1,e:"Fluktuasi kurs menyebabkan risiko nilai tukar."},
 
-{q:"22. Hedging digunakan untuk ...",
-o:["Menghindari risiko kurs","Menambah risiko","Meningkatkan laba","Mengurangi pajak"],
-a:0,
-e:"Hedging mengurangi risiko nilai tukar."},
+{q:"22. Hedging digunakan untuk …",
+o:["Mengurangi risiko kurs","Menambah risiko","Menaikkan harga","Menekan impor"],
+a:0,e:"Hedging melindungi dari risiko nilai tukar."},
 
-{q:"23. Dumping adalah ...",
+{q:"23. Dumping adalah …",
 o:["Menjual mahal","Menjual di bawah harga pasar","Ekspor legal","Subsidi"],
-a:1,
-e:"Dumping adalah menjual di bawah harga normal."},
+a:1,e:"Dumping menjual di bawah harga pasar."},
 
-{q:"24. L/C digunakan untuk ...",
-o:["Pengiriman barang","Pembayaran internasional","Promosi","Distribusi"],
-a:1,
-e:"Letter of Credit menjamin pembayaran."},
+{q:"24. Organisasi internasional berfungsi untuk …",
+o:["Kerja sama global","Proteksi nasional","Monopoli","Isolasi"],
+a:0,e:"Organisasi internasional mendorong kerja sama."},
 
-{q:"25. Tujuan strategi global adalah ...",
-o:["Efisiensi dan integrasi","Proteksi","Isolasi","Nasionalisasi"],
-a:0,
-e:"Strategi global bertujuan efisiensi dan integrasi."},
+{q:"25. Global value chain menunjukkan …",
+o:["Rantai nilai global","Distribusi lokal","Harga pasar","Pajak"],
+a:0,e:"GVC menggambarkan proses nilai global."},
 
-{q:"26. Offshoring berarti ...",
-o:["Produksi lokal","Produksi luar negeri","Ekspor","Impor"],
-a:1,
-e:"Offshoring memindahkan produksi ke luar negeri."},
+{q:"26. Offshoring berarti …",
+o:["Produksi dalam negeri","Memindahkan produksi ke luar negeri","Ekspor","Impor"],
+a:1,e:"Offshoring adalah pemindahan produksi ke luar negeri."},
 
-{q:"27. Outsourcing bertujuan untuk ...",
-o:["Efisiensi biaya","Menaikkan harga","Menambah tenaga kerja","Mengurangi pasar"],
-a:0,
-e:"Outsourcing untuk efisiensi biaya."},
+{q:"27. Outsourcing bertujuan untuk …",
+o:["Efisiensi biaya","Meningkatkan pajak","Mengurangi kualitas","Proteksi"],
+a:0,e:"Outsourcing menekan biaya produksi."},
 
-{q:"28. Global value chain menunjukkan ...",
-o:["Rantai nilai global","Harga pasar","Produksi lokal","Distribusi"],
-a:0,
-e:"GVC menunjukkan rantai nilai global."},
+{q:"28. Manajemen SDM internasional menghadapi tantangan …",
+o:["Bahasa dan budaya","Teknologi","Modal","Produksi"],
+a:0,e:"Perbedaan budaya menjadi tantangan utama."},
 
-{q:"29. Keunggulan kompetitif global ditentukan oleh ...",
-o:["Inovasi","Efisiensi","Kualitas","Semua benar"],
-a:3,
-e:"Semua faktor menentukan daya saing global."},
+{q:"29. Strategi standarisasi cocok untuk …",
+o:["Pasar homogen","Pasar heterogen","Pasar kecil","Pasar tertutup"],
+a:0,e:"Standarisasi cocok untuk pasar homogen."},
 
-{q:"30. Strategi bisnis internasional harus bersifat ...",
-o:["Statis","Kaku","Adaptif","Lokal"],
-a:2,
-e:"Strategi harus adaptif terhadap perubahan global."},
+{q:"30. Strategi adaptasi dilakukan karena …",
+o:["Perbedaan budaya","Harga","Produksi","Distribusi"],
+a:0,e:"Adaptasi diperlukan karena perbedaan budaya."},
 
-{q:"31. Hambatan non-tarif meliputi ...",
-o:["Kuota","Tarif","Subsidi","Devaluasi"],
-a:0,
-e:"Kuota termasuk hambatan non-tarif."},
+{q:"31. Risiko hukum timbul akibat …",
+o:["Perbedaan regulasi","Inflasi","Teknologi","Produksi"],
+a:0,e:"Perbedaan hukum antarnegara menimbulkan risiko."},
 
-{q:"32. IMF berperan dalam ...",
-o:["Stabilitas moneter","Perdagangan","Investasi","Produksi"],
-a:0,
-e:"IMF menjaga stabilitas moneter global."},
+{q:"32. Letter of Credit digunakan untuk …",
+o:["Pembayaran internasional","Pengiriman","Asuransi","Produksi"],
+a:0,e:"L/C menjamin pembayaran internasional."},
 
-{q:"33. Perdagangan bebas mendorong ...",
-o:["Efisiensi","Monopoli","Proteksi","Inflasi"],
-a:0,
-e:"Perdagangan bebas meningkatkan efisiensi."},
+{q:"33. Perdagangan bebas bertujuan …",
+o:["Mengurangi hambatan","Meningkatkan tarif","Mengurangi ekspor","Meningkatkan pajak"],
+a:0,e:"Perdagangan bebas mengurangi hambatan."},
 
-{q:"34. Risiko budaya dapat menyebabkan ...",
-o:["Kesalahpahaman bisnis","Efisiensi tinggi","Keuntungan besar","Stabilitas"],
-a:0,
-e:"Perbedaan budaya menyebabkan miskomunikasi."},
+{q:"34. Proteksionisme dilakukan dengan …",
+o:["Tarif dan kuota","Ekspor","Investasi","Digitalisasi"],
+a:0,e:"Proteksi dilakukan dengan tarif dan kuota."},
 
-{q:"35. Perbedaan hukum internasional menyebabkan ...",
-o:["Risiko kontrak","Kepastian hukum","Kemudahan bisnis","Standar sama"],
-a:0,
-e:"Perbedaan hukum meningkatkan risiko kontrak."},
+{q:"35. Keunggulan kompetitif ditentukan oleh …",
+o:["Inovasi","Harga","Kualitas","Semua benar"],
+a:3,e:"Keunggulan kompetitif ditentukan banyak faktor."},
 
-{q:"36. Strategi pemasaran global harus memperhatikan ...",
-o:["Budaya","Harga","Produk","Semua benar"],
-a:3,
-e:"Semua aspek penting dalam pemasaran global."},
+{q:"36. Strategi global menekankan …",
+o:["Efisiensi","Proteksi","Isolasi","Nasionalisme"],
+a:0,e:"Strategi global menekankan efisiensi."},
 
-{q:"37. Bisnis internasional di era digital ditandai ...",
-o:["E-commerce","Proteksi","Tarif tinggi","Subsidi"],
-a:0,
-e:"Era digital ditandai e-commerce global."},
+{q:"37. Strategi multidomestik menekankan …",
+o:["Adaptasi lokal","Standarisasi","Efisiensi","Sentralisasi"],
+a:0,e:"Strategi multidomestik menyesuaikan pasar lokal."},
 
-{q:"38. Marketplace global memudahkan ...",
-o:["Transaksi lintas negara","Proteksi","Kontrol pasar","Isolasi"],
-a:0,
-e:"Marketplace memudahkan transaksi global."},
+{q:"38. Digital marketing internasional memanfaatkan …",
+o:["Internet","Media cetak","Radio","Televisi lokal"],
+a:0,e:"Digital marketing menggunakan internet."},
 
-{q:"39. Keputusan ekspansi global harus mempertimbangkan ...",
-o:["Risiko","Peluang","Budaya","Semua benar"],
-a:3,
-e:"Semua faktor memengaruhi keputusan ekspansi."},
+{q:"39. Bisnis internasional di era digital ditandai oleh …",
+o:["Kecepatan transaksi","Proteksi","Isolasi","Monopoli"],
+a:0,e:"Digitalisasi mempercepat transaksi."},
 
-{q:"40. Keunggulan bersaing jangka panjang diperoleh melalui ...",
+{q:"40. Risiko budaya muncul karena …",
+o:["Perbedaan nilai dan kebiasaan","Inflasi","Teknologi","Produksi"],
+a:0,e:"Perbedaan budaya memicu risiko bisnis."},
+
+{q:"41. Keberhasilan bisnis internasional ditentukan oleh …",
+o:["Strategi","Adaptasi","Manajemen","Semua benar"],
+a:3,e:"Semua faktor memengaruhi keberhasilan."},
+
+{q:"42. Tujuan utama ekspansi internasional adalah …",
+o:["Meningkatkan laba","Menghindari pajak","Mengurangi risiko","Isolasi"],
+a:0,e:"Ekspansi bertujuan meningkatkan laba."},
+
+{q:"43. Keunggulan kompetitif berkelanjutan berasal dari …",
 o:["Inovasi berkelanjutan","Harga murah","Subsidi","Proteksi"],
-a:0,
-e:"Inovasi berkelanjutan menciptakan daya saing."},
+a:0,e:"Inovasi berkelanjutan menciptakan keunggulan."},
 
-{q:"41. Strategi diferensiasi bertujuan ...",
-o:["Membedakan produk","Menurunkan biaya","Meningkatkan tarif","Mengurangi kualitas"],
-a:0,
-e:"Diferensiasi menciptakan keunikan produk."},
+{q:"44. Analisis PESTEL digunakan untuk …",
+o:["Menganalisis lingkungan bisnis","Menentukan harga","Menentukan laba","Mengatur SDM"],
+a:0,e:"PESTEL menganalisis lingkungan bisnis."},
 
-{q:"42. Peran teknologi dalam bisnis global adalah ...",
-o:["Meningkatkan efisiensi","Meningkatkan biaya","Mengurangi pasar","Membatasi akses"],
-a:0,
-e:"Teknologi meningkatkan efisiensi bisnis."},
-
-{q:"43. Aliansi strategis bertujuan ...",
-o:["Berbagi sumber daya","Mengurangi pasar","Menghilangkan pesaing","Monopoli"],
-a:0,
-e:"Aliansi memungkinkan berbagi sumber daya."},
-
-{q:"44. Risiko ekonomi global dipengaruhi oleh ...",
-o:["Inflasi dan resesi","Budaya","Bahasa","Teknologi"],
-a:0,
-e:"Inflasi dan resesi memengaruhi ekonomi global."},
-
-{q:"45. Keberhasilan bisnis internasional ditentukan oleh ...",
-o:["Strategi adaptif","Manajemen efektif","Pemahaman pasar","Semua benar"],
-a:3,
-e:"Keberhasilan dipengaruhi berbagai faktor."}
+{q:"45. Strategi bisnis internasional harus bersifat …",
+o:["Statis","Kaku","Adaptif","Tertutup"],
+a:2,e:"Strategi harus adaptif terhadap perubahan global."}
 ];
 
 let html="";
@@ -310,34 +219,32 @@ html+=`<div class="question">
 q.o.forEach((opt,j)=>{
 html+=`<label><input type="radio" name="q${i}" value="${j}"> ${opt}</label>`;
 });
-html+="</div>";
+html+=`</div>`;
 });
-document.getElementById("quizForm").innerHTML = html;
+document.getElementById("quiz").innerHTML = html;
 
-let time = 90 * 60;
+let time = 90*60;
 setInterval(()=>{
 document.getElementById("timer").innerHTML =
 "Waktu tersisa: " + Math.floor(time/60) + " menit " + (time%60) + " detik";
 time--;
-if(time <= 0) submitQuiz();
+if(time<=0) submitQuiz();
 },1000);
 
 function submitQuiz(){
-let score = 0;
-let output = "";
-
+let score=0;
+let out="";
 questions.forEach((q,i)=>{
-let ans = document.querySelector(`input[name="q${i}"]:checked`);
-if(ans && parseInt(ans.value) === q.a){
+let ans=document.querySelector('input[name="q'+i+'"]:checked');
+if(ans && parseInt(ans.value)==q.a){
 score++;
-output += `<p class="correct">✔ ${q.q}<br>Jawaban benar: ${q.o[q.a]}</p>`;
+out+=`<p class="benar">✔ ${q.q}<br>Jawaban benar: ${q.o[q.a]}</p>`;
 }else{
-output += `<p class="wrong">✘ ${q.q}<br>Jawaban benar: ${q.o[q.a]}<br>${q.e}</p>`;
+out+=`<p class="salah">✘ ${q.q}<br>Jawaban benar: ${q.o[q.a]}</p>`;
 }
 });
-
 document.getElementById("result").innerHTML =
-`<h3>Skor Anda: ${score} / 45</h3>` + output;
+`<h3>Nilai Anda: ${score}/45</h3>` + out;
 }
 </script>
 
